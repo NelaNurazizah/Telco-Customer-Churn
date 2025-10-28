@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klasifikasi Churn Pelanggan</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f8ff; text-align: center; }
+    form { background: white; display: inline-block; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input, select { margin: 8px; padding: 6px; width: 200px; }
+    button { background-color: #007BFF; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background-color: #0056b3; }
+    h2 { color: #333; }
+  </style>
+</head>
+<body>
+  <h2>🔍 Prediksi Pelanggan Churn (Decision Tree)</h2>
+  <form action="/predict" method="POST">
+    <label>Jenis Kelamin:</label><br>
+    <select name="gender" required>
+      <option value="Male">Laki-laki</option>
+      <option value="Female">Perempuan</option>
+    </select><br>
+
+    <label>Senior Citizen (0/1):</label><br>
+    <input type="number" name="SeniorCitizen" min="0" max="1" required><br>
+
+    <label>Masa Langganan (tenure):</label><br>
+    <input type="number" name="tenure" step="1" required><br>
+
+    <label>Biaya Bulanan (MonthlyCharges):</label><br>
+    <input type="number" name="MonthlyCharges" step="0.1" required><br>
+
+    <label>Jenis Kontrak:</label><br>
+    <select name="Contract" required>
+      <option value="Month-to-month">Month-to-month</option>
+      <option value="One year">One year</option>
+      <option value="Two year">Two year</option>
+    </select><br>
+
+    <button type="submit">Prediksi</button>
+  </form>
+
+  {% if prediction %}
+  <h3 style="margin-top:20px;">Hasil: {{ prediction }}</h3>
+  {% endif %}
+</body>
+</html>
